@@ -1,0 +1,10 @@
+{
+  "boards": [
+    {"board_id": 1, "label": "Edge", "architecture": "edge"},
+    {"board_id": 2, "label": "Cloud", "architecture": "cloud"}
+  ],
+  "devices": [
+    {"device_id": "SMARTPOT-EDGE-01", "board_id": 1, "architecture": "edge", "telemetry_topic": "smart_pot/edge/telemetry"},
+    {"device_id": "SMARTPOT-CLOUD-01", "board_id": 2, "architecture": "cloud", "telemetry_topic": "smart_pot/cloud/telemetry"}
+  ]
+}

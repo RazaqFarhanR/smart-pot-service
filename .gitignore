@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.local
+service.env
+*.passwd
+*.pem
+*.key
+*.crt
+
+# SQLite databases & temporary files
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Testing & tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db
+
+# Local planning docs
+TODO.md
+PLAN.md
+deploy/

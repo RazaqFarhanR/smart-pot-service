@@ -1,0 +1,13 @@
+fastapi
+argon2-cffi>=25.1,<26
+uvicorn
+pydantic-settings
+python-dotenv
+paho-mqtt>=2,<3
+httpx
+pytest
+joblib
+numpy
+pandas
+scikit-learn
+tzdata
