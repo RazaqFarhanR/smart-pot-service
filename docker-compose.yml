@@ -22,7 +22,7 @@ services:
       - /opt/smart-pot/data:/data
       - /opt/smart-pot/models:/models:ro
     networks:
-      - smartpot
+      - smartpot_net
     logging:
       driver: "json-file"
       options:
@@ -32,4 +32,4 @@ services:
 networks:
   smartpot:
     external: true
-    name: smartpot
+    name: smartpot_net
