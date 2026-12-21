@@ -11,7 +11,7 @@ class SessionCreate(BaseModel):
     attempts: int = Field(default=10, ge=1, le=1000)
     gap_ms: int = Field(default=500, ge=100, le=60000)
     timeout_s: int = Field(default=1800, ge=30, le=86400)
-    network_type: Literal["lan"]
+    network_type: Literal["lan", "internet"]
     network_notes: str | None = Field(default=None, max_length=1000)
 
     @model_validator(mode="after")

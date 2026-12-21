@@ -172,12 +172,18 @@ def test_c01_schemas_preserve_replay_and_timing_fields():
     assert routine_req.model_id is None
 
 
-def test_be_s01_rejects_internet_for_new_sessions(client, ready_mqtt):
+def test_accepts_internet_and_rejects_invalid_network_type_for_new_sessions(client, ready_mqtt):
     res = client.post("/api/v1/sessions", json={
         "test_type": "quick_snapshot", "devices": ["SMARTPOT-EDGE-01"],
         "attempts": 1, "network_type": "internet",
     })
-    assert res.status_code == 422
+    assert res.status_code == 201
+
+    invalid = client.post("/api/v1/sessions", json={
+        "test_type": "quick_snapshot", "devices": ["SMARTPOT-EDGE-01"],
+        "attempts": 1, "network_type": "cellular",
+    })
+    assert invalid.status_code == 422
 
 
 # === test_replay_deadlines.py ===
