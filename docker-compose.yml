@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smart-pot-backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8090"
+    env_file:
+      - /opt/smart-pot/env/service.env
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8090"
+      RELOAD: "false"
+      DATABASE_PATH: "/data/smart-pot.sqlite3"
+      MODEL_PATH: "/models/04_best_nonlinear.joblib"
+      MQTT_HOST: "mosquitto"
+      MQTT_PORT: "1883"
+      MQTT_TLS: "false"
+    volumes:
+      - /opt/smart-pot/data:/data
+      - /opt/smart-pot/models:/models:ro
+    networks:
+      - smartpot
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  smartpot:
+    external: true
+    name: smartpot
