@@ -151,8 +151,8 @@ from core.config import settings
 from core.database import SchemaError, init_db
 
 
-def test_rejects_legacy_schema(tmp_path, monkeypatch):
-    path = tmp_path / "legacy.sqlite3"
+def test_rejects_incompatible_schema(tmp_path, monkeypatch):
+    path = tmp_path / "incompatible.sqlite3"
     with closing(sqlite3.connect(path)) as db:
         db.execute("""CREATE TABLE telemetry(id INTEGER PRIMARY KEY, device_id TEXT,
             architecture TEXT, observed_at TEXT, received_at TEXT, soil_pct REAL,

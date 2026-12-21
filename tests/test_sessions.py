@@ -115,7 +115,7 @@ def test_cloud_session_rejects_different_server_model(client, ready_mqtt):
     assert session["status"] == "failed"
     assert session["reason"] == "server_model_mismatch"
 
-def test_new_replay_uses_active_ids_and_rejects_legacy_id(client, ready_mqtt):
+def test_new_replay_uses_active_ids_and_rejects_unknown_id(client, ready_mqtt):
     active = ["SMARTPOT-EDGE-01", "SMARTPOT-CLOUD-01"]
     response = client.post("/api/v1/sessions", json={
         "test_type": "replay", "network_type": "lan", "devices": active,
