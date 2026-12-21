@@ -21,15 +21,17 @@ services:
     volumes:
       - /opt/smart-pot/data:/data
       - /opt/smart-pot/models:/models:ro
-    networks:
-      - smartpot_net
     logging:
       driver: "json-file"
       options:
         max-size: "10m"
         max-file: "3"
+    networks:
+      - smartpot_net
+      - proxy
 
 networks:
-  smartpot:
+  smartpot_net:
     external: true
-    name: smartpot_net
+  proxy:
+    external: true
